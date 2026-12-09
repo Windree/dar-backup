@@ -30,7 +30,7 @@ function create
     save_docker_compose_state "$source"
 
     # dar directly opens the target files using special filesystem performance flags that unprivileged user namespaces (rootlesskit) actively block. Use -aa tag to block read ataime
-    set -l common_flags -aa -Q --no-overwrite
+    set -l common_flags -aa -Q --no-overwrite -G $(nproc)
     if test -z "$last_dar"
         set -l name full
         log_info "Creating full archive: '$name'"
